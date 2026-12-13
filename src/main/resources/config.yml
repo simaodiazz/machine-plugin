@@ -1,0 +1,6 @@
+# To remove completly logging just remove this section
+logger:
+  level:
+    info: true
+    warn: true
+    error: true
