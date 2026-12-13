@@ -11,7 +11,7 @@ public record Machine(
         long id,
         @NotNull UUID owner,
         @NotNull String type,
-        @NotNull @UnmodifiableView List<WireConnection> connections,
+        @NotNull @UnmodifiableView List<WireConnection> wireConnections,
         @NotNull MachineRuntimeState runtimeState,
         @NotNull BlockPosition position
 ) { }

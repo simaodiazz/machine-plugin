@@ -5,7 +5,7 @@ import org.jetbrains.annotations.NotNull;
 
 @FunctionalInterface
 @ApiStatus.Internal
-public interface SqlStatementParametizer {
+public interface StatementParametizer {
 
     void parametize(@NotNull SqlStatement statement);
 

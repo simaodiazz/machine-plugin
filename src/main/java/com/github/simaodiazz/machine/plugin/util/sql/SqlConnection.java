@@ -31,11 +31,20 @@ public final class SqlConnection implements AutoCloseable {
         }
     }
 
-    public SqlStatement statement(@NotNull @Language("SQL") String command) {
+    public @NotNull SqlSimpleStatement statement(@NotNull @Language("SQL") String command) {
         try {
             final PreparedStatement statement = connection.prepareStatement(command);
-            return new SqlStatement(statement);
+            return new SqlSimpleStatement(statement);
         } catch (SQLException exception) {
+            throw new RuntimeException(exception);
+        }
+    }
+
+    public @NotNull SqlBatchStatement batch(@NotNull @Language("SQL") String command) {
+        try {
+            final PreparedStatement statement = connection.prepareStatement(command);
+            return new SqlBatchStatement(statement);
+        } catch (Exception exception) {
             throw new RuntimeException(exception);
         }
     }

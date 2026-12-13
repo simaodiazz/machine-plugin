@@ -9,7 +9,7 @@ import java.sql.SQLException;
 @ApiStatus.Internal
 public abstract class SqlStatement implements AutoCloseable {
 
-    private final PreparedStatement statement;
+    protected final PreparedStatement statement;
 
     public SqlStatement(PreparedStatement statement) {
         this.statement = statement;
@@ -24,7 +24,7 @@ public abstract class SqlStatement implements AutoCloseable {
         return this;
     }
 
-    public SqlStatement parametize(@NotNull SqlStatementParametizer parametizer) {
+    public SqlStatement parametize(@NotNull StatementParametizer parametizer) {
         parametizer.parametize(this);
         return this;
     }

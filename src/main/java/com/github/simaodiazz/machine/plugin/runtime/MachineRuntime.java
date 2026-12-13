@@ -1,10 +1,9 @@
 package com.github.simaodiazz.machine.plugin.runtime;
 
 import com.github.simaodiazz.machine.plugin.dao.model.Machine;
-import com.github.simaodiazz.machine.plugin.dao.model.MachineRuntimeState;
 import org.jetbrains.annotations.NotNull;
 
-public interface MachineRuntime<T extends MachineRuntimeState> {
+public interface MachineRuntime {
 
     void active(@NotNull Machine machine);
 
